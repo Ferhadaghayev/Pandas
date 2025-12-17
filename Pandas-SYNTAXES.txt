@@ -1,0 +1,90 @@
+Cədvəli açır
+
+dfm
+---------------------------------------------------------------------------------------------
+0,1,2 ardıcıllığı ilə sayır
+
+masinlar=pd.Series(['BMW','Mercedes','Audi'])
+masinlar[1]
+---------------------------------------------------------------------------------------------
+Sətir və sütun sayını göstərir
+
+dfm.shape
+---------------------------------------------------------------------------------------------
+NULL dəyərləri göstərir
+
+dfm.isnull().sum()
+---------------------------------------------------------------------------------------------
+Verdiyimiz sütundakı NULL dəyərləri silmək
+
+dfm.dropna(subset=['Price'])
+---------------------------------------------------------------------------------------------
+Balları çap edir
+
+bal={'Bayram':98,'Mehman':56,'Aysel':70}  		 index-adlar,  value-ballar		
+a=pd.Series(bal)				a/10--ballari ayri ayriliqda 10-a bölür
+a
+---------------------------------------------------------------------------------------------
+70-den yuxari ballar
+
+bal={'Bayram':98,'Mehman':56,'Aysel':70}
+a[a>70]
+---------------------------------------------------------------------------------------------
+bu indeksin olub-olmadigini yoxlayir
+
+'Aysel' in a  --- true or false qaytarir
+---------------------------------------------------------------------------------------------
+Başlıq verir
+
+#DataFrame + ctrl+MM
+---------------------------------------------------------------------------------------------
+masinlar=pd.DataFrame({'marka':marka,'reng':reng})
+masinlar
+---------------------------------------------------------------------------------------------
+Telebelerin melumatlari			
+
+data={'ad':['Bayram','Maryam','Sevinc','Teymur','Kamal'],
+      'cins':['k','q','q','k','k'],
+      'bal':[67,84,58,62,94]}
+dataframe=pd.DataFrame(data)
+dataframe
+
+dataframe.head(3) --ilk 3 datani götürür
+dataframe.tail(2) -- son 2 datani götürür
+---------------------------------------------------------------------------------------------
+Sütun əlavə etmək			Hansı sətrin məlumatını gətirsin -- df.iloc[2]    (index location)	
+
+dataframe['Status']='Telebe'
+dataframe
+---------------------------------------------------------------------------------------------
+Təkcə bir sütunu çıxardır
+
+df.bal
+---------------------------------------------------------------------------------------------
+2-ci sətrin 2-ci və 3-cü sütun məlumatlarını çıxardır
+
+df.iloc[2,[2,3]]
+---------------------------------------------------------------------------------------------
+Balı 50-dən yuxarı olanlar keçib
+
+df['ImtahandanKecenler']=df['bal']>50
+df
+---------------------------------------------------------------------------------------------
+Sütun adını silir
+
+del df['ImtahandanKecenler']
+---------------------------------------------------------------------------------------------
+Bu aralıqdakı sütunları göstər
+
+df[0:2]
+---------------------------------------------------------------------------------------------
+Sətirdəki datanı silir			Sətirdəki məlumatları tərsinə düzür
+
+df.drop(2,axis=0)			df.sort_index(ascending=False)
+---------------------------------------------------------------------------------------------
+Table-ları id-yə görə birləşdirir
+
+table_a=pd.DataFrame({'id':['a1','a2','a3','a4'],'Value':['A','B','C','AA']})
+table_b=pd.DataFrame({'id':['a1','a2','a3','a5'],'Value':['D','E','F','BB']})
+pd.merge(table_a,table_b,on='id')
+---------------------------------------------------------------------------------------------
